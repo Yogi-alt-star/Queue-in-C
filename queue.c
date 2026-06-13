@@ -1,7 +1,8 @@
 //enqueue(value) for putting value
 //dequeue() for popping value
 //peek() for getting value
-//size() for getting number of elements
+//noData() for getting number of data in queue
+//size() for capacity
 #include <stdio.h>
 #include <stdlib.h>
 // function for returning the address of array
@@ -137,8 +138,8 @@ int peek()
         return -1;
     }
 }
-//size()
-int size()
+//noData
+int noData()
 {
     int *r=rear();
     if(*r==-1)
@@ -147,10 +148,24 @@ int size()
     }
     else 
     {
-        return *r+1;
+        return (*r)+1;
     }
 }
-// main function
+//resize the queue
+void resize(int n)
+{
+    int *p= getAddress(NULL);
+    int *q=(int *) realloc(p,n);
+    getAddress(q);
+    getSize(n);
+}
+//capacity
+int size()
+{
+
+    return getSize(-1);
+}
+    // main function
 int main()
 {
     int s;
@@ -158,11 +173,10 @@ int main()
     scanf("%d", &s);
     printf("\n");
     int *p = create(s);
+    //operation block
     {
-     /*
-            operation block
-     */
-     }
+       
+    }
     free(p);
     return 0;
 }
